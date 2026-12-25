@@ -84,57 +84,65 @@ An independent differential run compared 1,000 distinct randomized legal chess p
 
 ## Project Motivation
 
-After completing Harvard's free CS50's Introduction to Programming with Python course, I wanted to apply my newly acquired programming skills to a real project. I was looking for something beginner-friendly that I could build from scratch. While exploring different project ideas, chess stood out as a good choice.
+After completing Harvard's free CS50's Introduction to Programming with Python course, I wanted to apply my newly acquired programming skills to a real project.
+
+I was looking for something beginner-friendly that I could build from scratch, and as I was searching, I thought chess might be an interesting option.
 
 ## Project Evolution
 
-I initially wrote every line of code by hand, implementing the basic movement rules for each chess piece, board rendering and updates, player turn management, and new game functionality.
+I started the project by writing every line of code by hand. I implemented the basic movement rules for every chess piece, board rendering and updates, player turn management, and new game functionality.
 
-When the school year started, I temporarily stepped away from the project. By the time I returned, I had developed a growing interest in AI engineering and wanted to understand how AI agents could be integrated into software development.
+When the school year started, I temporarily stepped away from the project. By the time I returned, I had seen a few people on the internet using AI agents very efficiently and describing it as the new era of software engineering. My interest in AI agents grew a lot, and I wanted to learn how I could integrate them into my own software development process.
 
-I therefore expanded the project into an experiment with multi-agent software development. I took responsibility for designing the algorithms, making architectural decisions, and reasoning about correctness and computational complexity, while using AI agents to assist with implementation, code review, and testing.
+I therefore expanded the project into an experiment with multi-agent software development.
+
+I wanted to stay responsible for designing the algorithms, making architectural decisions, and reasoning about time and space complexity. I used AI agents to assist with implementation, code review, and testing.
 
 ## Engineering Philosophy
 
-I wanted to remain responsible for the algorithmic decisions because problem-solving is what I enjoy most about programming. It is also a fundamental skill that I practice through competitive programming.
+I wanted to remain responsible for the algorithmic decisions because problem-solving is what I enjoy most about programming. It is also very important practice for competitive programming, and I believe these skills will be useful later in my career.
 
-Understanding time and space complexity is particularly important to me. When working on larger projects that process massive amounts of data, inefficient algorithmic decisions can significantly increase computational costs. I want to develop the ability to recognize these trade-offs and make informed engineering decisions.
+Even though nobody really knows what the world of software engineering will look like in a few years, I believe that problem-solving skills will still be needed, whether in traditional coding, orchestrating AI agents, or something slightly different.
 
-By designing the algorithms and architecture myself, I also gain a deeper understanding of the codebase. This allows me to reuse existing functions, understand how different components interact, and build new functionality on top of them.
+Understanding time and space complexity is also important to me. When working on larger projects with massive amounts of data, choosing an inefficient algorithm can significantly increase computational costs. I want to be able to understand these costs and make better decisions when designing software.
 
-I personally believe that AI is an amazing tool for software engineering. Instead of spending time manually writing every line of code and performing repetitive tasks, developers can dedicate more time to problem-solving, architecture, and efficiency.
+By designing the algorithms and architecture myself, I also get a better understanding of my own code. This helps me understand how different functions work together and how I can reuse them when adding new features.
 
-I recognize that the algorithms in this project may not always be the most optimal solutions. However, this is my first substantial software engineering project, and by taking responsibility for these decisions, I expect my engineering skills to improve with every project I build.
+I personally think AI is an amazing tool for software engineering because developers do not have to spend as much time writing repetitive code. Instead, they can spend more time thinking about the actual problem and how to solve it efficiently.
+
+I know that some of the algorithms in this project might not be the best possible solutions. However, this is my first substantial programming project, and I believe that by designing these solutions myself, I will get better with every project I work on.
 
 ## AI Agent Architecture
 
 I initially created a sequential team of three AI agents: a Developer, a Reviewer, and a Tester.
 
-I then redesigned the workflow to allow the Reviewer to send the implementation back to the Developer whenever an issue was identified. Without a feedback mechanism, identifying problems would not necessarily lead to their correction.
+I then changed the workflow so that the Reviewer could send the code back to the Developer whenever it found a problem. Otherwise, I did not see much point in having a Reviewer if the problems it found were not going to be corrected.
 
-I introduced a maximum of three developer iterations to prevent uncontrolled loops and unnecessary API costs. I also implemented checkpoints between agent stages so that, in case of connection failures, completed work could be preserved without restarting the entire workflow.
+I set a maximum of three developer iterations because I did not want the agents to get stuck in a loop and generate unnecessary API costs.
 
-The agents operated in an isolated working environment, allowing me to control which files they could access, where they could make changes, and what actions they were permitted to perform. I wanted to remain in control of the project rather than give the agents unrestricted autonomy.
+I also decided to implement checkpoints between agents because, when connection failures happened and I had to pay for API calls out of my own pocket, I realized there had to be a better way to preserve the work that had already been done without restarting the whole workflow.
 
-Existing regression tests were preserved throughout development to ensure that new functionality did not break previously implemented features. I also maintained human approval before executing generated tests and integrating changes into the main codebase.
+The agents worked in an isolated environment because I wanted to control which files they could access, where they could make changes, and what they were allowed to do. I wanted to stay in control of the project rather than let the agents do whatever they wanted.
 
-The agent orchestration implementation is not included in this public release, which focuses on the chess application itself.
+I kept the existing regression tests throughout development so that I could check whether adding new functionality broke anything that had previously worked. I also required human approval before running newly generated tests and integrating changes into the main codebase.
+
+The agent system itself is not included in this public repository, as I wanted this release to focus on the chess application.
 
 ## Lessons Learned and Future Improvements
 
-For my next project, I would like to build my own agent orchestration system rather than rely on CrewAI. This is not because CrewAI was a bad choice, but because I want to gain a deeper understanding of agent architecture and have greater control over the entire workflow.
+For my next project, I would like to build my own agent orchestration system rather than use CrewAI. I am not saying that CrewAI was a bad choice, but I would like to understand how these systems work in more depth and have more control over the workflow.
 
-I would focus more on context engineering to reduce unnecessary token consumption and API costs. I would also automate deterministic tasks, such as running existing regression tests, directly through Python instead of relying on AI agents for operations that do not require reasoning.
+I would also spend more time thinking about what information each agent actually needs, so that I could reduce unnecessary token usage and API costs. Another improvement would be to run existing regression tests automatically through Python instead of using AI agents for tasks that do not require any reasoning.
 
-Nevertheless, I want to remain responsible for the software architecture and algorithmic decisions.
+However, I still want to be responsible for designing the software architecture and making the algorithmic decisions.
 
-A few months before completing this project, I could not fully comprehend how the programming syntax I had learned could be combined into an entire working application. I also did not understand how AI agents could contribute to software development in practice.
+A few months before completing this project, I could not fully comprehend how the programming syntax I had learned could be used to create a working piece of software. I understood even less about how AI agents could contribute to software development in practice.
 
-This project allowed me to explore both approaches. I manually coded the first half of the application and developed the second half with the assistance of my multi-agent system.
+Through this project, I got to experience both approaches. I coded the first half of the application by hand and developed the second half with the assistance of my own agent system.
 
-Another important lesson was learning to decompose complex problems into smaller, manageable ones. Designing the checkmate detection algorithm was a particularly good example of this approach.
+I also learned how important it is to split a bigger problem into smaller ones. Designing the checkmate detection algorithm was a particularly good example of this.
 
-This project gave me a practical foundation in both traditional software engineering and AI-assisted development, which I intend to build upon in my future projects.
+This project helped me understand both traditional programming and AI-assisted software development, and I am looking forward to building on what I have learned in my next projects.
 
 ## Author
 
